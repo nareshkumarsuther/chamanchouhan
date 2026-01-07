@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Blessings | Happy Birthday Chaman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Marcellus&family=Playfair+Display:wght@400;500;600;700&family=Dancing+Script:wght@700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #0A0B1A;
+            color: #F5F1E8;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Premium background with multiple layers */
+        .bg-layers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .bg-layer-1 {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(101, 64, 224, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(224, 64, 128, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(64, 156, 224, 0.15) 0%, transparent 50%);
+            animation: bgPulse 20s infinite alternate;
+        }
+        
+        .bg-layer-2 {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(45deg, 
+                    transparent, 
+                    transparent 2px, 
+                    rgba(255, 215, 0, 0.03) 2px, 
+                    rgba(255, 215, 0, 0.03) 4px);
+            animation: bgMove 30s linear infinite;
+        }
+        
+        /* Main container */
+        .container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            overflow: hidden;
+        }
+        
+        /* Text container - MINIMALIST AND PREMIUM */
+        .text-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 30px;
+        }
+        
+        /* Poetry section - SIMPLE BUT ELEGANT */
+        .poetry {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .line-1, .line-2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            text-shadow: 
+                0 0 40px rgba(224, 64, 128, 1),
+                0 0 80px rgba(224, 64, 128, 0.7),
+                0 0 120px rgba(224, 64, 128, 0.4),
+                0 0 160px rgba(224, 64, 128, 0.2);
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(40px);
+            letter-spacing: 3px;
+            line-height: 1.4;
+            position: relative;
+            padding: 5px 0;
+            background: linear-gradient(90deg, transparent, rgba(224, 64, 128, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: lineGlow 8s infinite linear;
+        }
+        
+        .line-2 {
+            font-size: 3.2rem;
+            margin-bottom: 0;
+            animation-delay: 1s;
+        }
+        
+        .line-1:before, .line-2:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1), 
+                transparent);
+            z-index: -1;
+            opacity: 0;
+            animation: lineShine 6s infinite;
+        }
+        
+        /* Birthday section - ULTRA PREMIUM */
+        .birthday-section {
+            position: relative;
+            margin-top: 20px;
+        }
+        
+        .happy-birthday {
+            font-family: 'Cinzel', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow: 
+                0 0 50px rgba(255, 215, 0, 1),
+                0 0 100px rgba(255, 215, 0, 0.8),
+                0 0 150px rgba(255, 215, 0, 0.5),
+                0 0 200px rgba(255, 215, 0, 0.3),
+                0 5px 15px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(40px);
+            letter-spacing: 6px;
+            position: relative;
+            background: linear-gradient(45deg, #FFD700 30%, #FFF 50%, #FFD700 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: goldShine 4s linear infinite;
+        }
+        
+        .name {
+            font-family: 'Cinzel', serif;
+            font-size: 6.5rem;
+            font-weight: 700;
+            color: transparent;
+            text-shadow: 
+                0 0 60px rgba(224, 64, 128, 1),
+                0 0 120px rgba(224, 64, 128, 0.8),
+                0 0 180px rgba(224, 64, 128, 0.5),
+                0 0 240px rgba(224, 64, 128, 0.3),
+                0 8px 20px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transform: translateY(40px);
+            letter-spacing: 8px;
+            position: relative;
+            background: linear-gradient(45deg, #E04080 20%, #FF6B9D 40%, #FFD700 60%, #FF6B9D 80%, #E04080 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: rainbowShine 6s linear infinite;
+            padding: 0 20px;
+        }
+        
+        .name:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #E04080, #FFD700, #E04080, transparent);
+            border-radius: 2px;
+            filter: blur(2px);
+        }
+        
+        /* Red glowing hearts - MASSIVE AMOUNTS */
+        .heart-container {
+            position: absolute;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: relative;
+            width: var(--size);
+            height: var(--size);
+            background: linear-gradient(45deg, #FF0055, #FF3366, #FF0055);
+            transform: rotate(45deg);
+            border-radius: 4px;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 85, 1),
+                0 0 60px rgba(255, 51, 102, 0.8),
+                0 0 90px rgba(255, 0, 85, 0.5);
+            opacity: 0.9;
+            filter: blur(0.8px);
+            animation: heartGlow 2s infinite alternate;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            background: linear-gradient(45deg, #FF0055, #FF3366, #FF0055);
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: calc(var(--size) / -2);
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: calc(var(--size) / -2);
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: 0 0 15px #FFD700;
+        }
+        
+        /* Divine light beams */
+        .light-beam {
+            position: absolute;
+            width: 2px;
+            height: 0;
+            background: linear-gradient(to bottom, transparent, #E04080, transparent);
+            pointer-events: none;
+            filter: blur(1px);
+            opacity: 0.7;
+        }
+        
+        /* Controls - PREMIUM STYLE */
+        .controls {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            z-index: 20;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .control-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(10, 11, 26, 0.7);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.6),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.15) rotate(15deg);
+            box-shadow: 
+                0 0 50px rgba(255, 215, 0, 1),
+                inset 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Signature - MINIMAL */
+        .signature {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            z-index: 20;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: rgba(255, 215, 0, 0.8);
+            letter-spacing: 2px;
+            padding: 12px 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50px;
+            background: rgba(10, 11, 26, 0.3);
+            backdrop-filter: blur(5px);
+        }
+        
+        .signature span {
+            color: #E04080;
+            font-weight: 700;
+        }
+        
+        /* Animations */
+        @keyframes bgPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes bgMove {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(200px);
+            }
+        }
+        
+        @keyframes goldShine {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+        
+        @keyframes rainbowShine {
+            0% {
+                background-position: 0% center;
+            }
+            100% {
+                background-position: 300% center;
+            }
+        }
+        
+        @keyframes lineGlow {
+            0%, 100% {
+                background-position: -200% 0;
+            }
+            50% {
+                background-position: 200% 0;
+            }
+        }
+        
+        @keyframes lineShine {
+            0%, 100% {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.2) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-20px) scale(0.8) rotate(30deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(var(--float-distance)) scale(1) rotate(360deg);
+            }
+        }
+        
+        @keyframes heartGlow {
+            0%, 100% {
+                filter: blur(0.8px) brightness(1);
+                box-shadow: 
+                    0 0 30px rgba(255, 0, 85, 1),
+                    0 0 60px rgba(255, 51, 102, 0.8),
+                    0 0 90px rgba(255, 0, 85, 0.5);
+            }
+            50% {
+                filter: blur(1.2px) brightness(1.3);
+                box-shadow: 
+                    0 0 40px rgba(255, 0, 85, 1.2),
+                    0 0 80px rgba(255, 51, 102, 1),
+                    0 0 120px rgba(255, 0, 85, 0.7);
+            }
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(var(--particle-distance)) scale(1);
+            }
+        }
+        
+        @keyframes lightBeam {
+            0% {
+                height: 0;
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            100% {
+                height: var(--beam-height);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes textReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .line-1, .line-2 {
+                font-size: 3rem;
+            }
+            
+            .line-2 {
+                font-size: 2.8rem;
+            }
+            
+            .happy-birthday {
+                font-size: 4.5rem;
+            }
+            
+            .name {
+                font-size: 5.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .text-container {
+                padding: 0 20px;
+            }
+            
+            .line-1, .line-2 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .line-2 {
+                font-size: 2rem;
+            }
+            
+            .happy-birthday {
+                font-size: 3.2rem;
+                letter-spacing: 4px;
+            }
+            
+            .name {
+                font-size: 3.8rem;
+                letter-spacing: 5px;
+            }
+            
+            .controls {
+                bottom: 25px;
+                right: 25px;
+            }
+            
+            .control-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+            
+            .signature {
+                top: 25px;
+                left: 25px;
+                font-size: 1.1rem;
+                padding: 10px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .line-1, .line-2 {
+                font-size: 1.8rem;
+                letter-spacing: 1.5px;
+            }
+            
+            .line-2 {
+                font-size: 1.6rem;
+            }
+            
+            .happy-birthday {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .name {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+            
+            .poetry {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Background Layers -->
+    <div class="bg-layers">
+        <div class="bg-layer-1"></div>
+        <div class="bg-layer-2"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="text-container">
+            <!-- Poetry Section - MINIMALIST -->
+            <div class="poetry">
+                <div class="line-1" id="line1">In silence he bows, in faith he stands,</div>
+                <div class="line-2" id="line2">Blessed by Mahakal's unseen hands.</div>
+            </div>
+            
+            <!-- Birthday Section - ULTRA PREMIUM -->
+            <div class="birthday-section">
+                <div class="happy-birthday" id="happyBirthday">Happy Birthday</div>
+                <div class="name" id="nameText">Chaman Chouhan</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Controls -->
+    <div class="controls">
+        <button class="control-btn" id="replayBtn">
+            <i class="fas fa-redo-alt"></i>
+        </button>
+        <button class="control-btn" id="heartBtn">
+            <i class="fas fa-heart"></i>
+        </button>
+        <button class="control-btn" id="infoBtn">
+            <i class="fas fa-crown"></i>
+        </button>
+    </div>
+    
+    <!-- Signature -->
+    <div class="signature">For <span>Chaman Chouhan</span></div>
+
+    <script>
+        // DOM Elements
+        const line1 = document.getElementById('line1');
+        const line2 = document.getElementById('line2');
+        const happyBirthday = document.getElementById('happyBirthday');
+        const nameText = document.getElementById('nameText');
+        const replayBtn = document.getElementById('replayBtn');
+        const heartBtn = document.getElementById('heartBtn');
+        const infoBtn = document.getElementById('infoBtn');
+        
+        // Animation state
+        let animationActive = true;
+        let heartCount = 0;
+        const maxHearts = 500; // MASSIVE amount of hearts
+        
+        // Initialize the animation sequence
+        function initAnimation() {
+            // Reset all elements
+            line1.style.opacity = '0';
+            line1.style.transform = 'translateY(40px)';
+            line2.style.opacity = '0';
+            line2.style.transform = 'translateY(40px)';
+            happyBirthday.style.opacity = '0';
+            happyBirthday.style.transform = 'translateY(40px)';
+            nameText.style.opacity = '0';
+            nameText.style.transform = 'translateY(40px)';
+            
+            // Clear existing elements
+            document.querySelectorAll('.heart-container').forEach(el => el.remove());
+            document.querySelectorAll('.particle').forEach(el => el.remove());
+            document.querySelectorAll('.light-beam').forEach(el => el.remove());
+            
+            // Reset heart count
+            heartCount = 0;
+            
+            // Start the animation sequence
+            setTimeout(startAnimationSequence, 300);
+            
+            // Start massive heart generation
+            setTimeout(startHeartStorm, 500);
+            
+            // Start particle effects
+            setTimeout(startParticleEffects, 1000);
+            
+            // Start light beams
+            setTimeout(startLightBeams, 1500);
+            
+            animationActive = true;
+        }
+        
+        // Start the text animation sequence
+        function startAnimationSequence() {
+            // Animate first poetic line
+            setTimeout(() => {
+                line1.style.animation = 'textReveal 2s ease-out forwards';
+            }, 300);
+            
+            // Animate second poetic line
+            setTimeout(() => {
+                line2.style.animation = 'textReveal 2s ease-out forwards';
+            }, 1000);
+            
+            // Animate "Happy Birthday"
+            setTimeout(() => {
+                happyBirthday.style.animation = 'textReveal 2s ease-out forwards';
+            }, 1700);
+            
+            // Animate name
+            setTimeout(() => {
+                nameText.style.animation = 'textReveal 2s ease-out forwards';
+            }, 2300);
+        }
+        
+        // Create glowing hearts - MASSIVE AMOUNTS
+        function createHeart() {
+            if (!animationActive || heartCount >= maxHearts) return;
+            
+            heartCount++;
+            
+            const heartContainer = document.createElement('div');
+            heartContainer.classList.add('heart-container');
+            
+            // Randomize heart size (between 15px and 40px)
+            const size = 15 + Math.random() * 25;
+            heartContainer.style.setProperty('--size', `${size}px`);
+            
+            // Randomize starting position
+            const startX = Math.random() * window.innerWidth;
+            const startY = window.innerHeight + 100;
+            
+            heartContainer.style.left = `${startX}px`;
+            heartContainer.style.top = `${startY}px`;
+            
+            // Create heart element
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heartContainer.appendChild(heart);
+            
+            // Add to body
+            document.body.appendChild(heartContainer);
+            
+            // Randomize float distance and duration
+            const floatDistance = -window.innerHeight - 200;
+            const duration = 2 + Math.random() * 4;
+            
+            heartContainer.style.setProperty('--float-distance', `${floatDistance}px`);
+            heartContainer.style.animation = `heartFloat ${duration}s ease-in forwards`;
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                if (heartContainer.parentNode) {
+                    heartContainer.parentNode.removeChild(heartContainer);
+                    heartCount--;
+                }
+            }, duration * 1000);
+        }
+        
+        // Create a massive storm of hearts
+        function createHeartStorm(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => createHeart(), i * 20);
+            }
+        }
+        
+        // Start generating hearts - MASSIVE AMOUNTS
+        function startHeartStorm() {
+            // Create initial massive storm of hearts
+            createHeartStorm(150);
+            
+            // Continue creating hearts VERY frequently
+            const heartInterval = setInterval(() => {
+                if (!animationActive) {
+                    clearInterval(heartInterval);
+                    return;
+                }
+                
+                // Create 30-50 hearts at a time
+                const heartCount = 30 + Math.floor(Math.random() * 21);
+                createHeartStorm(heartCount);
+            }, 800);
+        }
+        
+        // Create floating particles
+        function createParticle() {
+            if (!animationActive) return;
+            
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Randomize position
+            const posX = Math.random() * window.innerWidth;
+            particle.style.left = `${posX}px`;
+            particle.style.top = `${window.innerHeight}px`;
+            
+            // Randomize size
+            const size = 2 + Math.random() * 6;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // Randomize color
+            const colors = ['#FFD700', '#E04080', '#FFFFFF', '#40E0D0'];
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Add to body
+            document.body.appendChild(particle);
+            
+            // Randomize float distance and duration
+            const particleDistance = -300 - Math.random() * 400;
+            const duration = 3 + Math.random() * 4;
+            
+            particle.style.setProperty('--particle-distance', `${particleDistance}px`);
+            particle.style.animation = `particleFloat ${duration}s ease-in forwards`;
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, duration * 1000);
+        }
+        
+        // Start particle effects
+        function startParticleEffects() {
+            // Create initial particles
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createParticle(), i * 50);
+            }
+            
+            // Continue creating particles
+            const particleInterval = setInterval(() => {
+                if (!animationActive) {
+                    clearInterval(particleInterval);
+                    return;
+                }
+                
+                // Create 20-40 particles at a time
+                const particleCount = 20 + Math.floor(Math.random() * 21);
+                for (let i = 0; i < particleCount; i++) {
+                    setTimeout(() => createParticle(), i * 30);
+                }
+            }, 1500);
+        }
+        
+        // Create divine light beams
+        function createLightBeam() {
+            if (!animationActive) return;
+            
+            const beam = document.createElement('div');
+            beam.classList.add('light-beam');
+            
+            // Randomize position
+            const posX = Math.random() * window.innerWidth;
+            beam.style.left = `${posX}px`;
+            beam.style.top = '0';
+            
+            // Add to body
+            document.body.appendChild(beam);
+            
+            // Randomize beam height and duration
+            const beamHeight = 100 + Math.random() * 500;
+            const duration = 1 + Math.random() * 2;
+            
+            beam.style.setProperty('--beam-height', `${beamHeight}px`);
+            beam.style.animation = `lightBeam ${duration}s ease-out forwards`;
+            
+            // Remove beam after animation
+            setTimeout(() => {
+                if (beam.parentNode) {
+                    beam.parentNode.removeChild(beam);
+                }
+            }, duration * 1000);
+        }
+        
+        // Start light beams
+        function startLightBeams() {
+            // Create initial beams
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createLightBeam(), i * 200);
+            }
+            
+            // Continue creating beams
+            const beamInterval = setInterval(() => {
+                if (!animationActive) {
+                    clearInterval(beamInterval);
+                    return;
+                }
+                
+                // Create 3-8 beams at a time
+                const beamCount = 3 + Math.floor(Math.random() * 6);
+                for (let i = 0; i < beamCount; i++) {
+                    setTimeout(() => createLightBeam(), i * 100);
+                }
+            }, 2000);
+        }
+        
+        // Show premium info
+        function showInfo() {
+            const infoHtml = `
+                <div style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,11,26,0.97); z-index:1000; display:flex; justify-content:center; align-items:center; padding:20px;">
+                    <div style="max-width:500px; background:linear-gradient(135deg, rgba(20,15,40,0.9), rgba(30,20,50,0.9)); padding:40px; border-radius:15px; border:2px solid #FFD700; box-shadow:0 0 60px rgba(255,215,0,0.6);">
+                        <h2 style="font-family:'Cinzel'; color:#FFD700; font-size:2.2rem; margin-bottom:25px; text-align:center; letter-spacing:2px;">PREMIUM BIRTHDAY EXPERIENCE</h2>
+                        <div style="display:flex; flex-direction:column; gap:15px;">
+                            <div style="display:flex; align-items:center; gap:15px;">
+                                <div style="width:40px; height:40px; background:#FFD700; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">★</div>
+                                <div style="color:#FFFFFF; font-size:1.1rem;">Cinematic typography with intense glow</div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:15px;">
+                                <div style="width:40px; height:40px; background:#E04080; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">❤</div>
+                                <div style="color:#FFFFFF; font-size:1.1rem;">500+ red hearts with dynamic animation</div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:15px;">
+                                <div style="width:40px; height:40px; background:linear-gradient(45deg,#E04080,#FFD700); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">✦</div>
+                                <div style="color:#FFFFFF; font-size:1.1rem;">Premium particle and light effects</div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:15px;">
+                                <div style="width:40px; height:40px; background:#40E0D0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem;">◈</div>
+                                <div style="color:#FFFFFF; font-size:1.1rem;">Multi-layered animated background</div>
+                            </div>
+                        </div>
+                        <div style="text-align:center; margin-top:35px;">
+                            <button id="closeInfo" style="background:linear-gradient(45deg, #E04080, #FFD700); color:white; border:none; padding:14px 35px; font-size:1.1rem; border-radius:50px; cursor:pointer; font-family:'Cinzel'; letter-spacing:2px; transition:all 0.3s; box-shadow:0 0 30px rgba(224,64,128,0.5);">
+                                RETURN TO EXPERIENCE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const infoOverlay = document.createElement('div');
+            infoOverlay.innerHTML = infoHtml;
+            document.body.appendChild(infoOverlay);
+            
+            // Add event listener to close button
+            setTimeout(() => {
+                const closeBtn = document.getElementById('closeInfo');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        document.body.removeChild(infoOverlay);
+                    });
+                }
+            }, 100);
+        }
+        
+        // Event listeners
+        replayBtn.addEventListener('click', initAnimation);
+        infoBtn.addEventListener('click', showInfo);
+        heartBtn.addEventListener('click', () => {
+            createHeartStorm(100); // Add massive amount of hearts
+        });
+        
+        // Initialize everything when the page loads
+        window.addEventListener('load', function() {
+            initAnimation();
+            
+            // Add keyboard controls
+            document.addEventListener('keydown', function(event) {
+                // Space bar to replay
+                if (event.code === 'Space') {
+                    event.preventDefault();
+                    initAnimation();
+                }
+                
+                // H key for more hearts
+                if (event.code === 'KeyH') {
+                    createHeartStorm(100);
+                }
+                
+                // I key for info
+                if (event.code === 'KeyI') {
+                    showInfo();
+                }
+            });
+        });
+        
+        // Pause animation when page is not visible
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                animationActive = false;
+            } else {
+                animationActive = true;
+            }
+        });
+    </script>
+</body>
+</html>
